@@ -6,6 +6,7 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Brain, Zap, Hash } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import {
   Dialog,
   DialogContent,
@@ -34,103 +35,84 @@ const difficultyColors = {
 
 export function QuizBuilderDialog({ notebookId, trigger }: QuizBuilderDialogProps) {
   const router = useRouter()
-  const { createQuiz, setCurrentQuiz } = useAppStore()
+  const { createQuiz, setCurrentQuiz, notebooks, documents, selectedDocumentId } = useAppStore()
   const [open, setOpen] = useState(false)
   const [difficulty, setDifficulty] = useState<"easy" | "medium" | "hard">("medium")
   const [numQuestions, setNumQuestions] = useState([5])
+  const [topic, setTopic] = useState("")
   const [isGenerating, setIsGenerating] = useState(false)
-
-  const generateMockQuestions = (count: number, diff: string): QuizQuestion[] => {
-    const questionTemplates = [
-      {
-        type: "mcq" as const,
-        questionText: "Which of the following best describes this concept?",
-        options: [
-          { id: "a", text: "A technique to increase model complexity" },
-          { id: "b", text: "A method to prevent overfitting by adding penalty terms" },
-          { id: "c", text: "A way to speed up training" },
-          { id: "d", text: "None of the above" },
-        ],
-        correctOptionId: "b",
-        explanation: "This is the correct answer because it accurately describes the fundamental concept.",
-      },
-      {
-        type: "tf" as const,
-        questionText: "Increasing the number of features always improves model performance.",
-        options: [
-          { id: "true", text: "True" },
-          { id: "false", text: "False" },
-        ],
-        correctOptionId: "false",
-        explanation: "Adding more features can lead to overfitting and the curse of dimensionality.",
-      },
-      {
-        type: "mcq" as const,
-        questionText: "What is the primary purpose of cross-validation?",
-        options: [
-          { id: "a", text: "To increase training speed" },
-          { id: "b", text: "To estimate model performance on unseen data" },
-          { id: "c", text: "To reduce dataset size" },
-          { id: "d", text: "To eliminate all bias" },
-        ],
-        correctOptionId: "b",
-        explanation: "Cross-validation helps estimate how well a model will generalize to independent data.",
-      },
-      {
-        type: "tf" as const,
-        questionText: "A model with high variance typically performs well on training data but poorly on test data.",
-        options: [
-          { id: "true", text: "True" },
-          { id: "false", text: "False" },
-        ],
-        correctOptionId: "true",
-        explanation: "High variance indicates overfitting, where the model memorizes training data.",
-      },
-      {
-        type: "mcq" as const,
-        questionText: "Which regularization technique can drive feature coefficients to exactly zero?",
-        options: [
-          { id: "a", text: "L2 (Ridge)" },
-          { id: "b", text: "L1 (Lasso)" },
-          { id: "c", text: "Dropout" },
-          { id: "d", text: "Batch normalization" },
-        ],
-        correctOptionId: "b",
-        explanation: "L1 regularization can shrink coefficients to zero, effectively performing feature selection.",
-      },
-    ]
-
-    return Array.from({ length: count }, (_, i) => ({
-      ...questionTemplates[i % questionTemplates.length],
-      questionId: `q${Date.now()}-${i}`,
-      source: { documentId: "doc1", page: Math.floor(Math.random() * 20) + 1 },
-    }))
-  }
 
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsGenerating(true)
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+    try {
+      const { api } = await import("@/lib/api")
 
-    const questions = generateMockQuestions(numQuestions[0], difficulty)
-    const quiz: Quiz = {
-      quizId: `quiz${Date.now()}`,
-      notebookId,
-      difficulty,
-      questions,
-      createdAt: new Date(),
+      // key part: determine topic & context
+      const notebook = notebooks.find((n) => n.id === notebookId)
+      const searchTopic = topic || notebook?.subject || notebook?.title || "General"
+
+      // Try to get active document content for "Real Time" generation
+      const notebookDocs = documents[notebookId] || []
+      const selectedDoc = notebookDocs.find(d => d.documentId === selectedDocumentId)
+
+      // If we have a specific document selected, use its name/content to refine the quiz
+      // The API currently takes (topic, difficulty, notebookId). 
+      // We'll pass the document name as the 'topic' if no specific topic was entered,
+      // or we might need to update the API to accept raw context.
+      // For now, let's pass a context filter if we can. 
+      // The current backend generate_quiz uses topic to search vector DB.
+
+      // Let's rely on the backend's vector search finding the right context based on the topic.
+      // BUT to ensure "real time" feel, if a doc is selected, we should prioritize it.
+
+      let finalTopic = searchTopic
+      if (!topic && selectedDoc) {
+        finalTopic = `${selectedDoc.name} - ${searchTopic}`
+      }
+
+      const data = await api.generateQuiz(finalTopic, difficulty, notebookId)
+
+      console.log("Quiz Data:", data)
+
+      if (!data || !data.questions || !Array.isArray(data.questions)) {
+        console.error("Invalid quiz data structure:", data)
+        throw new Error(data?.error || "Failed to generate valid quiz questions. Please try again.")
+      }
+
+      const questions: QuizQuestion[] = data.questions.map((q: any, i: number) => ({
+        questionId: `q${Date.now()}-${i}`,
+        type: q.type === "true_false" ? "tf" : (q.type || "mcq"),
+        questionText: q.questionText,
+        options: q.options,
+        correctOptionId: q.correctOptionId,
+        explanation: q.explanation,
+        // Optional source mapping if backend provides it later
+      }))
+
+      const quiz: Quiz = {
+        quizId: `quiz${Date.now()}`,
+        notebookId,
+        topic: searchTopic,
+        difficulty,
+        questions,
+        createdAt: new Date(),
+      }
+
+      createQuiz(quiz)
+      setCurrentQuiz(quiz)
+
+      toast.success("Quiz generated successfully!")
+      setOpen(false)
+
+      router.push(`/quiz/${quiz.quizId}`)
+    } catch (error) {
+      console.error(error)
+      toast.error("Failed to generate quiz. Is the backend running?")
+    } finally {
+      setIsGenerating(false)
     }
-
-    createQuiz(quiz)
-    setCurrentQuiz(quiz)
-
-    toast.success("Quiz generated successfully!")
-    setOpen(false)
-    setIsGenerating(false)
-
-    router.push(`/quiz/${quiz.quizId}`)
   }
 
   return (
@@ -153,6 +135,19 @@ export function QuizBuilderDialog({ notebookId, trigger }: QuizBuilderDialogProp
         </DialogHeader>
 
         <form onSubmit={handleGenerate} className="space-y-5">
+          {/* Topic */}
+          <div className="space-y-2">
+            <Label className="flex items-center gap-2">
+              <Hash className="h-4 w-4" />
+              Topic (Optional)
+            </Label>
+            <Input
+              placeholder="Auto-detected from notebook if empty"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+            />
+          </div>
+
           {/* Difficulty */}
           <div className="space-y-2">
             <Label className="flex items-center gap-2">

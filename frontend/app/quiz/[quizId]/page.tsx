@@ -233,7 +233,53 @@ export default function QuizPage() {
                       You missed {results.wrongQuestions.length} question
                       {results.wrongQuestions.length > 1 ? "s" : ""}. Consider reviewing these topics.
                     </p>
-                    <Button variant="outline" size="sm" className="gap-2 bg-transparent">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="gap-2 bg-transparent"
+                      onClick={async () => {
+                        const toastId = toast.loading("Generating focused review quiz...")
+                        try {
+                          const { api } = await import("@/lib/api")
+                          const { createQuiz, setCurrentQuiz } = useAppStore.getState()
+
+                          const baseTopic = quiz.topic || "General"
+                          const cleanTopic = baseTopic.replace(/^Review:\s*/, "")
+                          const data = await api.generateQuiz(`Review: ${cleanTopic}`, "medium", quiz.notebookId)
+
+                          if (data?.error) throw new Error(data.error)
+                          if (!data || !data.questions) throw new Error("Invalid quiz response from server")
+
+                          const questions = data.questions.map((q: any, i: number) => ({
+                            questionId: `q${Date.now()}-${i}`,
+                            type: q.type || "mcq",
+                            questionText: q.questionText,
+                            options: q.options,
+                            correctOptionId: q.correctOptionId,
+                            explanation: q.explanation,
+                          }))
+
+                          const newQuiz = {
+                            quizId: `quiz${Date.now()}`,
+                            notebookId: quiz.notebookId,
+                            topic: `Review: ${quiz.topic}`,
+                            difficulty: "medium" as const,
+                            questions,
+                            createdAt: new Date(),
+                          }
+
+                          createQuiz(newQuiz)
+                          setCurrentQuiz(newQuiz)
+                          toast.dismiss(toastId)
+                          toast.success("Review quiz ready!")
+                          window.location.href = `/quiz/${newQuiz.quizId}` // Force reload/nav
+                        } catch (e) {
+                          console.error(e)
+                          toast.dismiss(toastId)
+                          toast.error("Failed to generate review quiz")
+                        }
+                      }}
+                    >
                       <RotateCcw className="h-4 w-4" />
                       Generate Focused Quiz
                     </Button>

@@ -1094,6 +1094,14 @@ const useAppStore = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_mod
                 currentNotebook: null
             });
         },
+        updateUser: (updates)=>{
+            set((state)=>({
+                    user: state.user ? {
+                        ...state.user,
+                        ...updates
+                    } : null
+                }));
+        },
         // Notebook actions
         setCurrentNotebook: (notebook)=>set({
                 currentNotebook: notebook
@@ -2678,12 +2686,49 @@ function QuizPage() {
                                                     variant: "outline",
                                                     size: "sm",
                                                     className: "gap-2 bg-transparent",
+                                                    onClick: async ()=>{
+                                                        const toastId = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].loading("Generating focused review quiz...");
+                                                        try {
+                                                            const { api } = await __turbopack_context__.A("[project]/lib/api.ts [app-ssr] (ecmascript, async loader)");
+                                                            const { createQuiz, setCurrentQuiz } = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$store$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppStore"].getState();
+                                                            const baseTopic = quiz.topic || "General";
+                                                            const cleanTopic = baseTopic.replace(/^Review:\s*/, "");
+                                                            const data = await api.generateQuiz(`Review: ${cleanTopic}`, "medium", quiz.notebookId);
+                                                            if (data?.error) throw new Error(data.error);
+                                                            if (!data || !data.questions) throw new Error("Invalid quiz response from server");
+                                                            const questions = data.questions.map((q, i)=>({
+                                                                    questionId: `q${Date.now()}-${i}`,
+                                                                    type: q.type || "mcq",
+                                                                    questionText: q.questionText,
+                                                                    options: q.options,
+                                                                    correctOptionId: q.correctOptionId,
+                                                                    explanation: q.explanation
+                                                                }));
+                                                            const newQuiz = {
+                                                                quizId: `quiz${Date.now()}`,
+                                                                notebookId: quiz.notebookId,
+                                                                topic: `Review: ${quiz.topic}`,
+                                                                difficulty: "medium",
+                                                                questions,
+                                                                createdAt: new Date()
+                                                            };
+                                                            createQuiz(newQuiz);
+                                                            setCurrentQuiz(newQuiz);
+                                                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].dismiss(toastId);
+                                                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].success("Review quiz ready!");
+                                                            window.location.href = `/quiz/${newQuiz.quizId}`; // Force reload/nav
+                                                        } catch (e) {
+                                                            console.error(e);
+                                                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].dismiss(toastId);
+                                                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error("Failed to generate review quiz");
+                                                        }
+                                                    },
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$rotate$2d$ccw$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__RotateCcw$3e$__["RotateCcw"], {
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                            lineNumber: 237,
+                                                            lineNumber: 283,
                                                             columnNumber: 23
                                                         }, this),
                                                         "Generate Focused Quiz"
@@ -2711,14 +2756,14 @@ function QuizPage() {
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                            lineNumber: 250,
+                                                            lineNumber: 296,
                                                             columnNumber: 21
                                                         }, this),
                                                         "Dashboard"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 245,
+                                                    lineNumber: 291,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2730,14 +2775,14 @@ function QuizPage() {
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                            lineNumber: 254,
+                                                            lineNumber: 300,
                                                             columnNumber: 21
                                                         }, this),
                                                         "Retake Quiz"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 253,
+                                                    lineNumber: 299,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2748,20 +2793,20 @@ function QuizPage() {
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                            lineNumber: 258,
+                                                            lineNumber: 304,
                                                             columnNumber: 21
                                                         }, this),
                                                         "Review Materials"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 257,
+                                                    lineNumber: 303,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                            lineNumber: 244,
+                                            lineNumber: 290,
                                             columnNumber: 17
                                         }, this)
                                     ]
@@ -2800,7 +2845,7 @@ function QuizPage() {
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$app$2d$header$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AppHeader"], {}, void 0, false, {
                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                    lineNumber: 274,
+                    lineNumber: 320,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -2822,14 +2867,14 @@ function QuizPage() {
                                                     className: "h-4 w-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 286,
+                                                    lineNumber: 332,
                                                     columnNumber: 17
                                                 }, this),
                                                 "Exit"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                            lineNumber: 280,
+                                            lineNumber: 326,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2841,7 +2886,7 @@ function QuizPage() {
                                                     children: quiz.topic
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 291,
+                                                    lineNumber: 337,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -2850,19 +2895,19 @@ function QuizPage() {
                                                     children: quiz.difficulty
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 295,
+                                                    lineNumber: 341,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                            lineNumber: 289,
+                                            lineNumber: 335,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                    lineNumber: 279,
+                                    lineNumber: 325,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2873,7 +2918,7 @@ function QuizPage() {
                                             className: "flex-1 h-2"
                                         }, void 0, false, {
                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                            lineNumber: 310,
+                                            lineNumber: 356,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2885,19 +2930,19 @@ function QuizPage() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                            lineNumber: 311,
+                                            lineNumber: 357,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                    lineNumber: 309,
+                                    lineNumber: 355,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                            lineNumber: 278,
+                            lineNumber: 324,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
@@ -2920,7 +2965,7 @@ function QuizPage() {
                                                                 children: currentQuestion.type === "mcq" ? "Multiple Choice" : currentQuestion.type === "tf" ? "True/False" : "Short Answer"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                                lineNumber: 323,
+                                                                lineNumber: 369,
                                                                 columnNumber: 21
                                                             }, this),
                                                             currentAnswer?.flagged && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -2931,20 +2976,20 @@ function QuizPage() {
                                                                         className: "h-3 w-3 mr-1"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                                        lineNumber: 332,
+                                                                        lineNumber: 378,
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     "Flagged"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                                lineNumber: 331,
+                                                                lineNumber: 377,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                        lineNumber: 322,
+                                                        lineNumber: 368,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardTitle"], {
@@ -2952,13 +2997,13 @@ function QuizPage() {
                                                         children: currentQuestion.questionText
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                        lineNumber: 337,
+                                                        lineNumber: 383,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                lineNumber: 321,
+                                                lineNumber: 367,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2971,23 +3016,23 @@ function QuizPage() {
                                                     className: "h-4 w-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 346,
+                                                    lineNumber: 392,
                                                     columnNumber: 19
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                lineNumber: 339,
+                                                lineNumber: 385,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                        lineNumber: 320,
+                                        lineNumber: 366,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                    lineNumber: 319,
+                                    lineNumber: 365,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -3007,7 +3052,7 @@ function QuizPage() {
                                                                 id: option.id
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                                lineNumber: 369,
+                                                                lineNumber: 415,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3015,23 +3060,23 @@ function QuizPage() {
                                                                 children: option.text
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                                lineNumber: 370,
+                                                                lineNumber: 416,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                        lineNumber: 360,
+                                                        lineNumber: 406,
                                                         columnNumber: 21
                                                     }, this)
                                                 }, option.id, false, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 359,
+                                                    lineNumber: 405,
                                                     columnNumber: 19
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                            lineNumber: 353,
+                                            lineNumber: 399,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3047,14 +3092,14 @@ function QuizPage() {
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                            lineNumber: 384,
+                                                            lineNumber: 430,
                                                             columnNumber: 19
                                                         }, this),
                                                         "Previous"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 378,
+                                                    lineNumber: 424,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3067,13 +3112,13 @@ function QuizPage() {
                                                             "aria-label": `Go to question ${idx + 1}`
                                                         }, idx, false, {
                                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                            lineNumber: 393,
+                                                            lineNumber: 439,
                                                             columnNumber: 23
                                                         }, this);
                                                     })
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 389,
+                                                    lineNumber: 435,
                                                     columnNumber: 17
                                                 }, this),
                                                 currentIndex === totalQuestions - 1 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -3085,13 +3130,13 @@ function QuizPage() {
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                            lineNumber: 415,
+                                                            lineNumber: 461,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 413,
+                                                    lineNumber: 459,
                                                     columnNumber: 19
                                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
                                                     onClick: handleNext,
@@ -3102,31 +3147,31 @@ function QuizPage() {
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                            lineNumber: 420,
+                                                            lineNumber: 466,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                                    lineNumber: 418,
+                                                    lineNumber: 464,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                            lineNumber: 377,
+                                            lineNumber: 423,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                    lineNumber: 351,
+                                    lineNumber: 397,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                            lineNumber: 318,
+                            lineNumber: 364,
                             columnNumber: 11
                         }, this),
                         quizAnswers.length === totalQuestions && currentIndex < totalQuestions - 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3141,35 +3186,35 @@ function QuizPage() {
                                         className: "h-4 w-4"
                                     }, void 0, false, {
                                         fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                        lineNumber: 432,
+                                        lineNumber: 478,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                                lineNumber: 430,
+                                lineNumber: 476,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                            lineNumber: 429,
+                            lineNumber: 475,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/quiz/[quizId]/page.tsx",
-                    lineNumber: 276,
+                    lineNumber: 322,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/quiz/[quizId]/page.tsx",
-            lineNumber: 273,
+            lineNumber: 319,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/app/quiz/[quizId]/page.tsx",
-        lineNumber: 272,
+        lineNumber: 318,
         columnNumber: 5
     }, this);
 }

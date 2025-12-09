@@ -667,6 +667,14 @@ const useAppStore = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_mod
                 currentNotebook: null
             });
         },
+        updateUser: (updates)=>{
+            set((state)=>({
+                    user: state.user ? {
+                        ...state.user,
+                        ...updates
+                    } : null
+                }));
+        },
         // Notebook actions
         setCurrentNotebook: (notebook)=>set({
                 currentNotebook: notebook

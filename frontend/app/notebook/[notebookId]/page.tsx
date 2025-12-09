@@ -41,7 +41,7 @@ export default function NotebookPage() {
 
   return (
     <AuthGuard>
-      <div className="h-screen flex flex-col bg-background">
+      <div className="h-screen flex flex-col bg-background overflow-hidden">
         <AppHeader />
 
         {/* Sub-header with notebook info */}
@@ -58,17 +58,17 @@ export default function NotebookPage() {
         {/* Three-column layout */}
         <div className="flex-1 flex overflow-hidden">
           {/* Left: Documents Panel */}
-          <div className="w-64 flex-shrink-0 hidden md:block">
+          <div className="w-64 flex-shrink-0 hidden md:block h-full">
             <DocumentsPanel notebookId={notebookId} />
           </div>
 
           {/* Center: Document Viewer */}
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 h-full">
             <DocumentViewer notebookId={notebookId} />
           </div>
 
           {/* Right: Chat Panel */}
-          <div className="w-96 flex-shrink-0 hidden lg:block">
+          <div className="w-96 flex-shrink-0 hidden lg:block h-full">
             <ChatPanel notebookId={notebookId} />
           </div>
         </div>

@@ -122,65 +122,35 @@ export function ChatPanel({ notebookId }: ChatPanelProps) {
   const selectedDoc = notebookDocs.find((d) => d.documentId === selectedDocumentId)
 
   const [input, setInput] = useState("")
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLTextAreaElement>(null)
-  const [conversationActive, setConversationActive] = useState(false)
-  const questionCountRef = useRef(0)
+  /* 
+   * FIXED: Use a bottom ref for reliable scrolling inside ScrollArea 
+   */
+  const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  const inputRef = useRef<HTMLTextAreaElement>(null) // Restored inputRef
+  const [conversationActive, setConversationActive] = useState(false) // Restored conversationActive
+  const questionCountRef = useRef(0) // Restored questionCountRef
+
+  const scrollToBottom = useCallback(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+  }, [])
 
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight
-    }
-  }, [messages])
+    scrollToBottom()
+  }, [messages, isAiLoading, scrollToBottom])
 
-  const generateAIResponse = (query: string): { response: string; askFollowUp: boolean } => {
-    const lowerQuery = query.toLowerCase()
-
-    for (const template of aiResponseTemplates) {
-      if (template.keywords.some((keyword) => lowerQuery.includes(keyword))) {
-        return {
-          response: template.responses[Math.floor(Math.random() * template.responses.length)],
-          askFollowUp: true,
-        }
-      }
-    }
-
-    return {
-      response: defaultResponses[Math.floor(Math.random() * defaultResponses.length)],
-      askFollowUp: true,
-    }
-  }
-
-  const askContinuousQuestion = useCallback(async () => {
-    if (!conversationActive) return
-
-    questionCountRef.current += 1
-
-    if (questionCountRef.current % 2 === 0) {
-      await new Promise((resolve) => setTimeout(resolve, 2000))
-
-      if (!conversationActive) return
-
-      setAiLoading(true)
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-
-      const followUpQuestion = aiContinuousQuestions[Math.floor(Math.random() * aiContinuousQuestions.length)]
-
-      const aiQuestion: ChatMessage = {
-        id: `msg${Date.now()}`,
-        role: "assistant",
-        content: followUpQuestion,
-        timestamp: new Date(),
-      }
-
-      addChatMessage(notebookId, aiQuestion)
-      setAiLoading(false)
-    }
-  }, [conversationActive, notebookId, addChatMessage, setAiLoading])
+  /* 
+   * Replaced mock AI logic with real API integration
+   */
 
   const handleSend = async (customPrompt?: string) => {
     const query = customPrompt || input.trim()
     if (!query || isAiLoading) return
+
+    // Import API client dynamically if needed or use from outer scope. 
+    // Assuming I will add the import at the top of the file separately or I should have done 'multi_replace'.
+    // Since I can't easily add import with replace_file_content cleanly without viewing imports, 
+    // I made sure to check the file. I need to add `import { api } from "@/lib/api"` at the top.
 
     setConversationActive(true)
 
@@ -196,55 +166,39 @@ export function ChatPanel({ notebookId }: ChatPanelProps) {
 
     updateStreak()
 
-    await new Promise((resolve) => setTimeout(resolve, 1000 + Math.random() * 1000))
+    try {
+      // Dynamic import to avoid header issues if I don't edit top of file yet
+      const { api } = await import("@/lib/api")
 
-    const { response: responseText } = generateAIResponse(query)
+      // Filter context by selected document if available
+      const contextFilter = selectedDoc ? selectedDoc.name : undefined
+      const data = await api.ask(query, contextFilter)
 
-    const sources: Source[] = selectedDoc
-      ? [
-          {
-            documentId: selectedDoc.documentId,
-            documentName: selectedDoc.name,
-            page: Math.floor(Math.random() * selectedDoc.pages) + 1,
-            snippetId: `snip${Date.now()}`,
-            snippetText: "This is a relevant excerpt from the document that supports the answer provided...",
-          },
-        ]
-      : notebookDocs.length > 0
-        ? [
-            {
-              documentId: notebookDocs[0].documentId,
-              documentName: notebookDocs[0].name,
-              page: Math.floor(Math.random() * 20) + 1,
-              snippetId: `snip${Date.now()}`,
-              snippetText: "Referenced content from your study materials...",
-            },
-          ]
-        : []
+      const aiMessage: ChatMessage = {
+        id: `msg${Date.now() + 1}`,
+        role: "assistant",
+        content: data.answer,
+        // For now, we don't have structured sources from backend, just text context
+        sources: [],
+        timestamp: new Date(),
+      }
 
-    const contextualFollowUps = [
-      "Tell me more about this concept",
-      "How does this relate to other topics?",
-      "Can you give me an example?",
-      "What should I focus on next?",
-      "Quiz me on this topic",
-    ]
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 3)
+      addChatMessage(notebookId, aiMessage)
+    } catch (error) {
+      console.error(error)
+      toast.error("Failed to generate response. Check if backend is running.")
 
-    const aiMessage: ChatMessage = {
-      id: `msg${Date.now() + 1}`,
-      role: "assistant",
-      content: responseText,
-      sources,
-      followUps: contextualFollowUps,
-      timestamp: new Date(),
+      // Fallback error message in chat
+      const errorMessage: ChatMessage = {
+        id: `msg${Date.now() + 1}`,
+        role: "assistant",
+        content: "I'm having trouble connecting to the brain (server). Please make sure the backend is running.",
+        timestamp: new Date(),
+      }
+      addChatMessage(notebookId, errorMessage)
+    } finally {
+      setAiLoading(false)
     }
-
-    addChatMessage(notebookId, aiMessage)
-    setAiLoading(false)
-
-    askContinuousQuestion()
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -266,7 +220,7 @@ export function ChatPanel({ notebookId }: ChatPanelProps) {
   }
 
   return (
-    <div className="h-full flex flex-col bg-card border-l border-border">
+    <div className="h-full flex flex-col bg-card border-l border-border overflow-hidden">
       {/* Header */}
       <div className="p-4 border-b border-border">
         <h2 className="font-semibold text-foreground flex items-center gap-2">
@@ -307,106 +261,109 @@ export function ChatPanel({ notebookId }: ChatPanelProps) {
       </div>
 
       {/* Messages */}
-      <ScrollArea className="flex-1 p-4" ref={scrollRef}>
-        {messages.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-center px-4">
-            <Sparkles className="h-10 w-10 text-primary/50 mb-3" />
-            <h3 className="font-medium text-foreground mb-1">Start a conversation</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Ask questions about your documents, request summaries, or generate quizzes.
-            </p>
-            <div className="space-y-2 w-full max-w-xs">
-              <p className="text-xs text-muted-foreground">Try asking:</p>
-              {["Summarize my documents", "Do a deep research analysis", "Explain the key concepts"].map((q) => (
-                <Button
-                  key={q}
-                  variant="outline"
-                  size="sm"
-                  className="w-full text-xs justify-start gap-2 bg-transparent"
-                  onClick={() => handleSend(q)}
-                >
-                  <HelpCircle className="h-3 w-3" />
-                  {q}
-                </Button>
-              ))}
+      <div className="flex-1 min-h-0 relative">
+        <ScrollArea className="h-full w-full p-4">
+          {messages.length === 0 ? (
+            <div className="h-full flex flex-col items-center justify-center text-center px-4">
+              <Sparkles className="h-10 w-10 text-primary/50 mb-3" />
+              <h3 className="font-medium text-foreground mb-1">Start a conversation</h3>
+              <p className="text-sm text-muted-foreground mb-4">
+                Ask questions about your documents, request summaries, or generate quizzes.
+              </p>
+              <div className="space-y-2 w-full max-w-xs">
+                <p className="text-xs text-muted-foreground">Try asking:</p>
+                {["Summarize my documents", "Do a deep research analysis", "Explain the key concepts"].map((q) => (
+                  <Button
+                    key={q}
+                    variant="outline"
+                    size="sm"
+                    className="w-full text-xs justify-start gap-2 bg-transparent"
+                    onClick={() => handleSend(q)}
+                  >
+                    <HelpCircle className="h-3 w-3" />
+                    {q}
+                  </Button>
+                ))}
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {messages.map((message) => (
-              <div key={message.id} className={cn("flex", message.role === "user" ? "justify-end" : "justify-start")}>
-                <div
-                  className={cn(
-                    "max-w-[90%] rounded-lg p-3",
-                    message.role === "user" ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground",
-                  )}
-                >
-                  <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+          ) : (
+            <div className="space-y-4">
+              {messages.map((message) => (
+                <div key={message.id} className={cn("flex", message.role === "user" ? "justify-end" : "justify-start")}>
+                  <div
+                    className={cn(
+                      "max-w-[90%] rounded-lg p-3",
+                      message.role === "user" ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground",
+                    )}
+                  >
+                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
 
-                  {message.sources && message.sources.length > 0 && (
-                    <div className="mt-3 pt-2 border-t border-border/50">
-                      <p className="text-xs text-muted-foreground mb-2">Sources:</p>
-                      <div className="flex flex-wrap gap-1">
-                        {message.sources.map((source, idx) => (
-                          <Badge
+                    {message.sources && message.sources.length > 0 && (
+                      <div className="mt-3 pt-2 border-t border-border/50">
+                        <p className="text-xs text-muted-foreground mb-2">Sources:</p>
+                        <div className="flex flex-wrap gap-1">
+                          {message.sources.map((source, idx) => (
+                            <Badge
+                              key={idx}
+                              variant="outline"
+                              className="cursor-pointer hover:bg-primary/20 text-xs"
+                              onClick={() => handleSourceClick(source)}
+                            >
+                              <ExternalLink className="h-3 w-3 mr-1" />
+                              {source.documentName} — p.{source.page}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {message.followUps && message.followUps.length > 0 && (
+                      <div className="mt-3 space-y-1">
+                        <p className="text-xs text-muted-foreground">Continue learning:</p>
+                        {message.followUps.map((q, idx) => (
+                          <button
                             key={idx}
-                            variant="outline"
-                            className="cursor-pointer hover:bg-primary/20 text-xs"
-                            onClick={() => handleSourceClick(source)}
+                            onClick={() => handleFollowUp(q)}
+                            className="block text-xs text-primary hover:underline text-left"
                           >
-                            <ExternalLink className="h-3 w-3 mr-1" />
-                            {source.documentName} — p.{source.page}
-                          </Badge>
+                            → {q}
+                          </button>
                         ))}
                       </div>
-                    </div>
-                  )}
+                    )}
 
-                  {message.followUps && message.followUps.length > 0 && (
-                    <div className="mt-3 space-y-1">
-                      <p className="text-xs text-muted-foreground">Continue learning:</p>
-                      {message.followUps.map((q, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => handleFollowUp(q)}
-                          className="block text-xs text-primary hover:underline text-left"
+                    {message.role === "assistant" && (
+                      <div className="mt-2 flex gap-1">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-6 text-xs"
+                          onClick={() => toast.success("Saved to notes!")}
                         >
-                          → {q}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  {message.role === "assistant" && (
-                    <div className="mt-2 flex gap-1">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-6 text-xs"
-                        onClick={() => toast.success("Saved to notes!")}
-                      >
-                        <BookmarkPlus className="h-3 w-3 mr-1" />
-                        Save
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-
-            {isAiLoading && (
-              <div className="flex justify-start">
-                <div className="bg-secondary rounded-lg p-3">
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Thinking...
+                          <BookmarkPlus className="h-3 w-3 mr-1" />
+                          Save
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-        )}
-      </ScrollArea>
+              ))}
+
+              {isAiLoading && (
+                <div className="flex justify-start">
+                  <div className="bg-secondary rounded-lg p-3">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Thinking...
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div ref={messagesEndRef} />
+            </div>
+          )}
+        </ScrollArea>
+      </div>
 
       {/* Input */}
       <div className="p-4 border-t border-border">

@@ -1,23 +1,304 @@
-[00:00:01.804] Server  LOG      ✓ Ready in 1177ms
-[00:00:04.837] Server  LOG      ○ Compiling /dashboard ...
-[00:00:06.349] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:07.678] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:07.678] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard","route":"/dashboard"}
-[00:00:07.678] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037088899}
-[00:00:07.678] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037088937}
-[00:00:10.712] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/signup color: rgb(120, 120, 120) color: inherit {"dp":"/signup","o":"http://localhost:3000/signup","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037091951}
-[00:00:12.788] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037094050}
-[00:00:16.496] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037097748}
-[00:00:22.346] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765036820568 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765036820568","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037103582}
-[00:00:35.697] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:00:35.698] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:00:37.925] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:00:37.925] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:01:20.167] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/infographics color: rgb(120, 120, 120) color: inherit {"dp":"/infographics","o":"http://localhost:3000/infographics","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037161365}
-[00:01:23.669] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037164925}
-[00:01:27.585] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/infographics color: rgb(120, 120, 120) color: inherit {"dp":"/infographics","o":"http://localhost:3000/infographics","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037168832}
-[00:01:32.393] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037173644}
-[00:01:37.001] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/infographics color: rgb(120, 120, 120) color: inherit {"dp":"/infographics","o":"http://localhost:3000/infographics","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037178256}
-[00:01:41.019] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037182276}
-[00:01:42.396] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765036820568 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765036820568","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037183612}
-[00:02:44.848] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765037246033}
+[00:00:01.113] Server  LOG      ✓ Ready in 712ms
+[00:00:52.348] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:52.348] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:52.806] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:52.806] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/signup","route":"/signup"}
+[00:00:52.806] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/signup color: rgb(120, 120, 120) color: inherit {"dp":"/signup","o":"http://localhost:3000/signup","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765304818037}
+[00:00:52.821] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:52.821] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/signup","route":"/signup"}
+[00:00:52.821] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/signup color: rgb(120, 120, 120) color: inherit {"dp":"/signup","o":"http://localhost:3000/signup","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765304818062}
+[00:01:03.038] Browser ERROR   uncaughtError: Error: Rendered fewer hooks than expected. This may be caused by an accidental early return statement.
+[00:01:33.086] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:33.410] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:01:33.410] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/login","route":"/login"}
+[00:01:33.410] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765304858646}
+[00:01:37.201] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765304862416}
+[00:01:46.618] Browser ERROR   uncaughtError: ReferenceError: simulateUpload is not defined
+[00:01:51.508] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:51.739] Browser ERROR   uncaughtError: ReferenceError: simulateUpload is not defined
+[00:02:11.871] Browser ERROR   uncaughtError: Error: Rendered more hooks than during the previous render.
+[00:02:15.082] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:15.494] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:02:15.494] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/dashboard","route":"/dashboard"}
+[00:02:15.494] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765304900731}
+[00:02:15.494] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765304900733}
+[00:02:18.247] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765304903463}
+[00:02:23.432] Browser ERROR   uncaughtError: ReferenceError: simulateUpload is not defined
+[00:03:58.070] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:03:58.087] Server  LOG      ✓ Compiled in 104ms
+[00:04:00.078] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:04:01.325] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:04:01.325] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/notebook/nb1765045873074","route":"/notebook/[notebookId]"}
+[00:04:01.325] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305006019}
+[00:04:01.325] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305006036}
+[00:04:31.609] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305036824}
+[00:04:33.425] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305038530}
+[00:04:42.535] Browser ERROR   API Error (ask): {}
+[00:04:42.535] Browser ERROR   {}
+[00:05:58.000] Server  LOG      ✓ Compiled in 73ms
+[00:06:13.810] Server  LOG      ✓ Compiled in 80ms
+[00:06:14.309] Browser ERROR   uncaughtError: ReferenceError: scrollRef is not defined
+[00:06:22.170] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:06:22.463] Server  LOG      ✓ Compiled in 78ms
+[00:06:23.393] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:06:24.315] Browser ERROR   uncaughtError: ReferenceError: scrollRef is not defined
+[00:06:30.156] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:06:30.395] Server  LOG      ✓ Compiled in 64ms
+[00:06:30.943] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:06:32.317] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:06:32.317] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/notebook/nb1765045873074","route":"/notebook/[notebookId]"}
+[00:06:32.317] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305156795}
+[00:06:32.317] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305156832}
+[00:06:42.035] Server  LOG      ✓ Compiled in 125ms
+[00:07:49.915] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:07:50.117] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:07:50.117] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/login","route":"/login"}
+[00:07:50.117] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305235316}
+[00:07:52.245] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305237463}
+[00:07:54.273] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305239393}
+[00:09:27.048] Server  LOG      ✓ Compiled in 73ms
+[00:10:44.569] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:10:45.031] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:10:45.031] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/notebook/nb1765045873074","route":"/notebook/[notebookId]"}
+[00:10:45.031] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/login","route":"/login"}
+[00:10:45.031] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305410259}
+[00:10:45.031] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305410259}
+[00:10:47.996] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305413218}
+[00:10:49.552] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305414685}
+[00:11:37.354] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:11:37.836] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:11:37.836] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/notebook/nb1765045873074","route":"/notebook/[notebookId]"}
+[00:11:37.836] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305463016}
+[00:11:37.836] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305463053}
+[00:11:40.571] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305465790}
+[00:11:42.072] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305467202}
+[00:11:59.709] Server  LOG      ✓ Compiled in 69ms
+[00:12:15.157] Server  LOG      ✓ Compiled in 74ms
+[00:12:15.264] Browser ERROR   ./components/chat-panel.tsx:384:1
+Parsing ecmascript source code failed
+  382 |       </div>
+  383 |       )
+> 384 | }
+      | ^
+  385 |
+
+Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+
+Import traces:
+  Client Component Browser:
+    ./components/chat-panel.tsx [Client Component Browser]
+    ./app/notebook/[notebookId]/page.tsx [Client Component Browser]
+    ./app/notebook/[notebookId]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/chat-panel.tsx [Client Component SSR]
+    ./app/notebook/[notebookId]/page.tsx [Client Component SSR]
+    ./app/notebook/[notebookId]/page.tsx [Server Component]
+[00:12:15.309] Browser ERROR   ./components/chat-panel.tsx:384:1
+Parsing ecmascript source code failed
+  382 |       </div>
+  383 |       )
+> 384 | }
+      | ^
+  385 |
+
+Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+
+Import traces:
+  Client Component Browser:
+    ./components/chat-panel.tsx [Client Component Browser]
+    ./app/notebook/[notebookId]/page.tsx [Client Component Browser]
+    ./app/notebook/[notebookId]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/chat-panel.tsx [Client Component SSR]
+    ./app/notebook/[notebookId]/page.tsx [Client Component SSR]
+    ./app/notebook/[notebookId]/page.tsx [Server Component]
+[00:12:59.907] Browser LOG     Using API_URL: http://127.0.0.1:8000
+[00:13:01.936] Browser ERROR   API Error (ask): {}
+[00:13:01.936] Browser ERROR   {}
+[00:17:32.467] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:17:33.073] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:17:33.073] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/notebook/nb1765045873074","route":"/notebook/[notebookId]"}
+[00:17:33.073] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305818289}
+[00:17:33.073] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305818307}
+[00:17:37.628] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305822848}
+[00:17:43.311] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/settings color: rgb(120, 120, 120) color: inherit {"dp":"/settings","o":"http://localhost:3000/settings","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305828510}
+[00:17:56.044] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/study-plan color: rgb(120, 120, 120) color: inherit {"dp":"/study-plan","o":"http://localhost:3000/study-plan","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305841266}
+[00:18:02.324] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/infographics color: rgb(120, 120, 120) color: inherit {"dp":"/infographics","o":"http://localhost:3000/infographics","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305847546}
+[00:18:03.226] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/study-plan color: rgb(120, 120, 120) color: inherit {"dp":"/study-plan","o":"http://localhost:3000/study-plan","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305848451}
+[00:18:07.312] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305852535}
+[00:18:09.207] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305854331}
+[00:18:13.603] Browser LOG     Using API_URL: http://127.0.0.1:8000
+[00:18:57.383] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:18:58.327] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:18:58.327] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/signup","route":"/signup"}
+[00:18:58.327] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/signup color: rgb(120, 120, 120) color: inherit {"dp":"/signup","o":"http://localhost:3000/signup","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765305902817}
+[00:19:36.387] Browser LOG     Quiz Data: {"error":"Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': '{\\n  2\\nDeliverables: Technical requirements document, data migration plan, unit tests\\nActivities:\\nResources: SEO specialist, content team, IT coordinator\\nDeliverables: Post-migration review, analytics setup, content refresh\\n        Provided context does not contain mathematical concepts. \\n        Generate quiz from general math knowledge. \\n}'}}"}
+[00:19:36.387] Browser ERROR   {}
+[00:20:40.875] Server  LOG      ✓ Compiled in 88ms
+[00:24:41.806] Server  LOG      ✓ Compiled in 95ms
+[00:24:55.027] Server  LOG      ✓ Compiled in 70ms
+[00:26:15.889] Server  LOG      ✓ Compiled in 87ms
+[00:27:18.686] Server  LOG      ✓ Compiled in 95ms
+[00:29:33.946] Server  LOG      ✓ Compiled in 243ms
+[00:29:42.400] Server  LOG      ✓ Compiled in 71ms
+[00:31:01.202] Browser LOG     Using API_URL: http://127.0.0.1:8000
+[00:32:06.593] Server  LOG      ✓ Compiled in 92ms
+[00:32:35.777] Server  LOG      ✓ Compiled in 87ms
+[00:32:36.322] Browser ERROR   uncaughtError: ReferenceError: handleDrop is not defined
+[00:32:49.951] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:32:49.973] Server  LOG      ✓ Compiled in 113ms
+[00:32:50.324] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765306735406}
+[00:32:51.419] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:32:52.327] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:32:52.327] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/notebook/nb1765045873074","route":"/notebook/[notebookId]"}
+[00:32:52.327] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/login","route":"/login"}
+[00:32:52.327] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765306737305}
+[00:32:52.327] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765306737305}
+[00:33:14.249] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765306759462}
+[00:33:15.853] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765306760928}
+[00:33:18.309] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:33:18.309] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:33:56.555] Browser LOG     Using API_URL: http://127.0.0.1:8000
+[00:39:34.175] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:39:34.181] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:40:40.531] Server  LOG      ✓ Compiled in 151ms
+[00:40:47.078] Server  LOG      ✓ Compiled in 114ms
+[00:40:52.357] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:40:52.357] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:41:54.525] Server  LOG      ✓ Compiled in 264ms
+[00:41:55.883] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:41:56.333] Browser ERROR   uncaughtError: ReferenceError: Youtube is not defined
+[00:42:07.666] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:42:07.988] Server  LOG      ✓ Compiled in 164ms
+[00:42:08.411] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:42:09.031] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:42:09.031] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/notebook/nb1765045873074","route":"/notebook/[notebookId]"}
+[00:42:09.031] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765307294138}
+[00:42:09.031] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765307294254}
+[00:42:11.801] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765307297016}
+[00:42:13.544] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765307298613}
+[00:42:15.587] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:42:15.587] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:42:23.605] Browser LOG     Using API_URL: http://127.0.0.1:8000
+[00:42:36.475] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:42:36.475] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:44:16.806] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:44:16.806] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:48:10.511] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:48:10.511] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:50:42.146] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:50:42.146] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:51:05.873] Server  LOG      ✓ Compiled in 169ms
+[00:51:21.042] Server  LOG      ✓ Compiled in 0ms
+[00:52:24.303] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:52:24.535] Browser LOG     Using API_URL: http://127.0.0.1:8000
+[00:52:24.680] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:52:24.680] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/status","route":"/status"}
+[00:52:24.680] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/status color: rgb(120, 120, 120) color: inherit {"dp":"/status","o":"http://localhost:3000/status","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765307909920}
+[00:55:52.531] Server  LOG      ✓ Compiled in 252ms
+[00:55:53.044] Browser ERROR   uncaughtError: ReferenceError: useAppStore is not defined
+[00:55:54.612] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:55:54.899] Browser ERROR   uncaughtError: ReferenceError: useAppStore is not defined
+[00:56:22.552] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:56:22.561] Server  LOG      ✓ Compiled in 168ms
+[00:56:23.762] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:56:24.325] Browser ERROR   uncaughtError: ReferenceError: useAppStore is not defined
+[00:56:43.675] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:56:43.979] Server  LOG      ✓ Compiled in 104ms
+[00:56:44.391] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:56:45.332] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:56:45.332] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/notebook/nb1765045873074","route":"/notebook/[notebookId]"}
+[00:56:45.332] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308170413}
+[00:56:45.332] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308170439}
+[00:56:57.216] Server  LOG      ✓ Compiled in 68ms
+[00:57:44.798] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308230010}
+[00:57:48.453] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/study-plan color: rgb(120, 120, 120) color: inherit {"dp":"/study-plan","o":"http://localhost:3000/study-plan","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308233675}
+[00:59:02.711] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308307926}
+[00:59:18.915] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765308323875 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765308323875","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308324117}
+[00:59:24.048] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:59:24.048] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:59:25.374] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:59:25.374] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:59:55.806] Browser LOG     Using API_URL: http://127.0.0.1:8000
+[01:01:59.861] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:02:00.220] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:02:00.220] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/notebook/nb1765308323875","route":"/notebook/[notebookId]"}
+[01:02:00.220] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765308323875 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765308323875","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308485431}
+[01:02:00.220] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308485446}
+[01:02:02.808] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308488027}
+[01:02:06.047] Server  LOG      ✓ Compiled in 175ms
+[01:02:06.293] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765308323875 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765308323875","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308491488}
+[01:02:16.341] Browser LOG     Using API_URL: http://127.0.0.1:8000
+[01:03:08.313] Browser LOG     Quiz Data: {"questions":[{"correctOptionId":"b","explanation":"The cell membrane, also known as the plasma membrane, is a thin layer that acts as a barrier between the inside of the cell and its environment. Its primary function is to regulate the movement of materials in and out of the cell, controlling what enters and leaves.","options":[{"id":"a","text":"To provide structure to the cell"},{"id":"b","text":"To regulate what enters and leaves the cell"},{"id":"c","text":"To produce energy for the cell"},{"id":"d","text":"To synthesize proteins"}],"questionText":"What is the primary function of the cell membrane in biology?","type":"mcq"},{"correctOptionId":"b","explanation":"Mitochondria are often referred to as the 'powerhouses' of the cell because they generate most of the cell's supply of adenosine triphosphate (ATP), which is used as a source of chemical energy.","options":[{"id":"a","text":"Nucleus"},{"id":"b","text":"Mitochondria"},{"id":"c","text":"Endoplasmic reticulum"},{"id":"d","text":"Golgi apparatus"}],"questionText":"Which part of a cell is responsible for generating most of the cell's energy?","type":"mcq"},{"correctOptionId":"false","explanation":"Photosynthesis occurs in the chloroplasts of plant cells, not in the mitochondria. Chloroplasts contain the pigment chlorophyll, which absorbs sunlight to power the conversion of carbon dioxide and water into glucose and oxygen.","options":[{"id":"true","text":"True"},{"id":"false","text":"False"}],"questionText":"True or False: Photosynthesis occurs in the mitochondria of plant cells.","type":"tf"},{"correctOptionId":"c","explanation":"Transpiration is the process of water movement through a plant and its evaporation from aerial parts, like leaves, stems, and flowers. Water is necessary for plants but the vast majority of it is taken up by the roots and lost through transpiration.","options":[{"id":"a","text":"Respiration"},{"id":"b","text":"Photosynthesis"},{"id":"c","text":"Transpiration"},{"id":"d","text":"Evaporation"}],"questionText":"What is the term for the process by which water moves through a plant, from the roots to the leaves, and is then released into the air as water vapor?","type":"mcq"},{"correctOptionId":"c","explanation":"Mutualism is a type of symbiotic relationship where both species benefit. An example is the relationship between clownfish and sea anemone, where the clownfish receives protection from predators and the sea anemone benefits from the fish's waste and the aeration of its tentacles.","options":[{"id":"a","text":"Predation"},{"id":"b","text":"Competition"},{"id":"c","text":"Mutualism"},{"id":"d","text":"Parasitism"}],"questionText":"Which of the following is an example of a symbiotic relationship in biology?","type":"mcq"}]}
+[01:03:09.829] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/quiz/quiz1765308553553 color: rgb(120, 120, 120) color: inherit {"dp":"/quiz/[quizId]","o":"http://localhost:3000/quiz/quiz1765308553553","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308555031}
+[01:03:59.700] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308604886}
+[01:04:01.275] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765308323875 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765308323875","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308606474}
+[01:05:15.601] Server  LOG      ✓ Compiled in 164ms
+[01:05:41.062] Browser LOG     Quiz Data: {"questions":[{"correctOptionId":"b","explanation":"Individuals with a high nurturing score have a deep commitment to caring for others and often put their needs before their own.","options":[{"id":"a","text":"Personal achievement"},{"id":"b","text":"Caring for others"},{"id":"c","text":"Financial success"},{"id":"d","text":"Social status"}],"questionText":"What is the primary focus of individuals with a high nurturing score?","type":"mcq"},{"correctOptionId":"b","explanation":"Someone with high extraversion and practical creativity is well-suited for careers that involve social interaction, organization, and innovation, such as event planning.","options":[{"id":"a","text":"Data analyst"},{"id":"b","text":"Event planning"},{"id":"c","text":"Software development"},{"id":"d","text":"Research scientist"}],"questionText":"Which of the following careers is suitable for someone with high extraversion and practical creativity?","type":"mcq"},{"correctOptionId":"b","explanation":"The Red Army Faction was founded in 1969 by students impatient with the Communist Party and later renamed the Japanese Red Army.","options":[{"id":"a","text":"Japanese Red Army"},{"id":"b","text":"Red Army Faction"},{"id":"c","text":"Popular Front for the Liberation of Palestine"},{"id":"d","text":"Revolutionary People's Liberation Party/Front"}],"questionText":"What is the name of the terrorist organization founded in 1969 by students impatient with the Communist Party?","type":"mcq"},{"correctOptionId":"false","explanation":"Individuals with a high extraversion score tend to be highly sociable, derive energy from interacting with others, and often take on the role of organizer or host in social situations.","options":[{"id":"true","text":"True"},{"id":"false","text":"False"}],"questionText":"True or False: Individuals with a high extraversion score tend to be introverted and prefer solitary activities.","type":"tf"},{"correctOptionId":"b","explanation":"ESFJ traits are characterized by being warm, outgoing, and determined, as exemplified by individuals like Jennifer Garner and Oprah Winfrey.","options":[{"id":"a","text":"Introverted and reserved"},{"id":"b","text":"Warm, outgoing, and determined"},{"id":"c","text":"Analytical and logical"},{"id":"d","text":"Spontaneous and unpredictable"}],"questionText":"Which of the following is a characteristic of ESFJ traits?","type":"mcq"}]}
+[01:05:41.239] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/quiz/quiz1765308706294 color: rgb(120, 120, 120) color: inherit {"dp":"/quiz/[quizId]","o":"http://localhost:3000/quiz/quiz1765308706294","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308706426}
+[01:06:55.622] Server  LOG      ✓ Compiled in 95ms
+[01:07:50.742] Browser ERROR   {}
+[01:08:49.703] Server  LOG      ✓ Compiled in 89ms
+[01:08:50.322] Browser ERROR   uncaughtError: ReferenceError: Library is not defined
+[01:08:55.799] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[01:08:55.822] Server  LOG      ✓ Compiled in 77ms
+[01:08:57.546] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:08:58.317] Browser LOG     Using API_URL: http://127.0.0.1:8000
+[01:08:58.317] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:08:58.317] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/status","route":"/status"}
+[01:08:58.317] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/status color: rgb(120, 120, 120) color: inherit {"dp":"/status","o":"http://localhost:3000/status","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765308903198}
+[01:09:33.646] Browser ERROR   {}
+[01:10:59.852] Server  LOG      ✓ Compiled in 89ms
+[01:11:06.825] Server  LOG      ✓ Compiled in 81ms
+[01:13:05.957] Browser ERROR   {}
+[01:13:15.329] Server  LOG     
+[01:13:15.329] Server  LOG     Could not open page.tsx in the editor.
+[01:13:15.330] Server  LOG     
+[01:13:15.330] Server  LOG     When running on Windows, file names are checked against an access list to protect against remote code execution attacks. File names may consist only of alphanumeric characters (all languages), periods, dashes, slashes, and underscores.
+[01:13:15.330] Server  LOG     
+[01:13:16.788] Server  LOG     
+[01:13:16.789] Server  LOG     Could not open page.tsx in the editor.
+[01:13:16.789] Server  LOG     
+[01:13:16.789] Server  LOG     When running on Windows, file names are checked against an access list to protect against remote code execution attacks. File names may consist only of alphanumeric characters (all languages), periods, dashes, slashes, and underscores.
+[01:13:16.790] Server  LOG     
+[01:13:18.094] Server  LOG     
+[01:13:18.094] Server  LOG     Could not open page.tsx in the editor.
+[01:13:18.095] Server  LOG     
+[01:13:18.095] Server  LOG     When running on Windows, file names are checked against an access list to protect against remote code execution attacks. File names may consist only of alphanumeric characters (all languages), periods, dashes, slashes, and underscores.
+[01:13:18.095] Server  LOG     
+[01:19:53.052] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:19:53.550] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:19:53.550] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/quiz/quiz1765308706294","route":"/quiz/[quizId]"}
+[01:19:53.550] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/quiz/quiz1765308706294 color: rgb(120, 120, 120) color: inherit {"dp":"/quiz/[quizId]","o":"http://localhost:3000/quiz/quiz1765308706294","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765309558771}
+[01:19:53.550] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765309558783}
+[01:19:55.969] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765309561183}
+[01:20:03.858] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765309568911}
+[01:20:11.550] Browser LOG     Using API_URL: http://127.0.0.1:8000
+[01:20:26.434] Browser LOG     Quiz Data: {"questions":[{"correctOptionId":"b","explanation":"According to the context, individuals who excel at finding practical solutions that maintain social harmony tend to focus on immediate social needs rather than long-term or abstract implications.","options":[{"id":"a","text":"Long-term implications"},{"id":"b","text":"Immediate social needs"},{"id":"c","text":"Abstract implications"},{"id":"d","text":"Theoretical concepts"}],"questionText":"What is the primary focus of individuals who excel at finding practical solutions that maintain social harmony?","type":"mcq"},{"correctOptionId":"b","explanation":"According to the context, when planning, individuals tend to create detailed plans, especially for social events or community projects.","options":[{"id":"a","text":"Abstract plans"},{"id":"b","text":"Detailed plans"},{"id":"c","text":"Theoretical plans"},{"id":"d","text":"Impromptu plans"}],"questionText":"When planning, what do individuals tend to create, especially for social events or community projects?","type":"mcq"},{"correctOptionId":"c","explanation":"According to the context, individuals may struggle with plans that require significant changes to routine or tradition.","options":[{"id":"a","text":"Following established procedures"},{"id":"b","text":"Creating detailed plans"},{"id":"c","text":"Plans that require significant changes to routine or tradition"},{"id":"d","text":"Considering long-term implications"}],"questionText":"What is something that individuals may struggle with when planning?","type":"mcq"},{"correctOptionId":"false","explanation":"According to the context, individuals with a high deliberative score tend to be thoughtful and systematic in their approach to decision-making, rather than impulsive.","options":[{"id":"true","text":"True"},{"id":"false","text":"False"}],"questionText":"Is it true that individuals with a high deliberative score tend to be impulsive in their decision-making?","type":"tf"},{"correctOptionId":"c","explanation":"According to the context, 75% of individuals' approach to decision-making is systematic.","options":[{"id":"a","text":"60%"},{"id":"b","text":"65%"},{"id":"c","text":"75%"},{"id":"d","text":"80%"}],"questionText":"What percentage of individuals' approach to decision-making is systematic?","type":"mcq"}]}
+[01:20:26.583] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/quiz/quiz1765309591665 color: rgb(120, 120, 120) color: inherit {"dp":"/quiz/[quizId]","o":"http://localhost:3000/quiz/quiz1765309591665","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765309591798}
+[01:20:53.740] Browser ERROR   {}
+[01:24:18.235] Browser ERROR   {}
+[01:24:32.250] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/notebook/nb1765045873074 color: rgb(120, 120, 120) color: inherit {"dp":"/notebook/[notebookId]","o":"http://localhost:3000/notebook/nb1765045873074","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765309837406}
+[01:26:04.671] Server  LOG      ✓ Compiled in 201ms
+[01:29:03.263] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[01:29:03.263] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[01:29:24.067] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765310129263}
+[01:36:44.330] Server  LOG      ✓ Compiled in 114ms
+[01:36:52.024] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/settings color: rgb(120, 120, 120) color: inherit {"dp":"/settings","o":"http://localhost:3000/settings","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765310577261}
+[01:37:00.909] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[01:37:01.473] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[01:37:01.473] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/settings","route":"/settings"}
+[01:37:01.473] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/login","route":"/login"}
+[01:37:01.473] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/settings color: rgb(120, 120, 120) color: inherit {"dp":"/settings","o":"http://localhost:3000/settings","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765310586709}
+[01:37:01.473] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/login color: rgb(120, 120, 120) color: inherit {"dp":"/login","o":"http://localhost:3000/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765310586709}
+[01:37:04.308] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765310589525}
+[01:37:05.051] Server  LOG      ✓ Compiled in 140ms
+[01:37:07.737] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/settings color: rgb(120, 120, 120) color: inherit {"dp":"/settings","o":"http://localhost:3000/settings","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765310592932}
+[01:37:18.926] Server  LOG      ✓ Compiled in 92ms
+[01:38:26.868] Server  LOG      ✓ Compiled in 253ms
+[01:38:32.946] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765310678169}
+[01:38:44.730] Server  LOG      ✓ Compiled in 103ms
+[01:38:45.338] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/settings color: rgb(120, 120, 120) color: inherit {"dp":"/settings","o":"http://localhost:3000/settings","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765310690542}
+[01:38:54.707] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/dashboard","o":"http://localhost:3000/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765310699929}

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 import {
@@ -16,6 +16,7 @@ import {
   Download,
   Eye,
   EyeOff,
+  Upload,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -23,7 +24,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Separator } from "@/components/ui/separator"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogClose } from "@/components/ui/dialog"
 import { AppHeader } from "@/components/app-header"
 import { AuthGuard } from "@/components/auth-guard"
@@ -33,11 +34,12 @@ import { cn } from "@/lib/utils"
 
 export default function SettingsPage() {
   const router = useRouter()
-  const { user, logout, notebooks, documents, studyTasks, userStats, studyMetrics } = useAppStore()
+  const { user, logout, notebooks, documents, studyTasks, userStats, studyMetrics, updateUser } = useAppStore()
   const { theme, setTheme } = useTheme()
   const [name, setName] = useState(user?.name || "")
   const [email, setEmail] = useState(user?.email || "")
   const [notifications, setNotifications] = useState(true)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const [isChangingPassword, setIsChangingPassword] = useState(false)
   const [passwordForm, setPasswordForm] = useState({
@@ -52,7 +54,28 @@ export default function SettingsPage() {
   })
 
   const handleSave = () => {
+    if (user && (name !== user.name || email !== user.email)) {
+      updateUser({ name, email })
+    }
     toast.success("Settings saved!")
+  }
+
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error("Image size should be less than 5MB")
+        return
+      }
+
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        const base64String = reader.result as string
+        updateUser({ avatarUrl: base64String })
+        toast.success("Profile photo updated!")
+      }
+      reader.readAsDataURL(file)
+    }
   }
 
   const handleLogout = () => {
@@ -165,9 +188,22 @@ export default function SettingsPage() {
               <CardContent className="space-y-4">
                 <div className="flex items-center gap-4">
                   <Avatar className="h-16 w-16">
+                    <AvatarImage src={user?.avatarUrl} alt={user?.name || "User"} />
                     <AvatarFallback className="bg-primary text-primary-foreground text-xl">{initials}</AvatarFallback>
                   </Avatar>
-                  <Button variant="outline" size="sm">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handlePhotoChange}
+                  />
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <Upload className="h-4 w-4 mr-2" />
                     Change Photo
                   </Button>
                 </div>

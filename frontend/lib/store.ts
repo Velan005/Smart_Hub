@@ -53,6 +53,7 @@ interface AppState {
   // Actions
   login: (email: string, password: string) => Promise<boolean>
   logout: () => void
+  updateUser: (updates: Partial<User>) => void
 
   setCurrentNotebook: (notebook: Notebook | null) => void
   createNotebook: (title: string, subject: string, examDate?: string) => Notebook
@@ -191,6 +192,12 @@ export const useAppStore = create<AppState>()(
           isAuthenticated: false,
           currentNotebook: null,
         })
+      },
+
+      updateUser: (updates) => {
+        set((state) => ({
+          user: state.user ? { ...state.user, ...updates } : null
+        }))
       },
 
       // Notebook actions

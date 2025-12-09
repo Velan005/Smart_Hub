@@ -3,6 +3,10 @@
   "/infographics/page": "app/infographics/page.js",
   "/login/page": "app/login/page.js",
   "/notebook/[notebookId]/page": "app/notebook/[notebookId]/page.js",
+  "/page": "app/page.js",
+  "/quiz/[quizId]/page": "app/quiz/[quizId]/page.js",
+  "/settings/page": "app/settings/page.js",
   "/signup/page": "app/signup/page.js",
+  "/status/page": "app/status/page.js",
   "/study-plan/page": "app/study-plan/page.js"
 }

@@ -7,3 +7,8 @@ chromadb
 PyPDF2
 openai
 python-multipart
+groq
+beautifulsoup4
+requests
+youtube-transcript-api
+wikipedia

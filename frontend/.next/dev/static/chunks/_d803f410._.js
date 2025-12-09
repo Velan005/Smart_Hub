@@ -4806,7 +4806,7 @@ function InfographicView() {
         columnNumber: 5
     }, this);
 }
-_s(InfographicView, "h63UOsNslXtu9cFHNXZCeNAsg9o=", false, function() {
+_s(InfographicView, "RTfcIgReqg3Ysar3L07/Hb8feBc=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$store$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAppStore"]
     ];

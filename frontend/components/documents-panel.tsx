@@ -3,7 +3,7 @@
 import type React from "react"
 
 import { useState, useCallback } from "react"
-import { FileText, FileImage, Upload, Check, Loader2, File, MoreVertical, Trash2, Link, Globe } from "lucide-react"
+import { FileText, FileImage, Upload, Check, Loader2, File, MoreVertical, Trash2, Link, Globe, Youtube, Library } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
@@ -33,17 +33,19 @@ const fileTypeIcons: Record<string, React.ReactNode> = {
   ppt: <FileImage className="h-4 w-4 text-orange-400" />,
   docx: <File className="h-4 w-4 text-blue-400" />,
   txt: <FileText className="h-4 w-4 text-muted-foreground" />,
-  url: <Globe className="h-4 w-4 text-primary" />, // Added URL icon
+  url: <Globe className="h-4 w-4 text-primary" />,
+  wikipedia: <Library className="h-4 w-4 text-teal-600" />,
 }
 
 export function DocumentsPanel({ notebookId }: DocumentsPanelProps) {
-  const { documents, selectedDocumentId, setSelectedDocument, addDocument, updateDocument, deleteDocument } =
+  const { documents, selectedDocumentId, setSelectedDocument, addDocument, updateDocument, deleteDocument, addChatMessage } =
     useAppStore()
   const notebookDocs = documents[notebookId] || []
   const [isDragging, setIsDragging] = useState(false)
   const [uploadingFiles, setUploadingFiles] = useState<{ name: string; progress: number }[]>([])
 
   const [isAddingUrl, setIsAddingUrl] = useState(false)
+  const [addingType, setAddingType] = useState<'web' | 'youtube' | 'wikipedia'>('web')
   const [urlForm, setUrlForm] = useState({ name: "", url: "" })
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
@@ -56,40 +58,52 @@ export function DocumentsPanel({ notebookId }: DocumentsPanelProps) {
     setIsDragging(false)
   }, [])
 
-  const simulateUpload = useCallback(
+  const handleUpload = useCallback(
     async (file: File) => {
       const fileName = file.name
       const fileExt = fileName.split(".").pop()?.toLowerCase() || "txt"
       const fileType = (["pdf", "ppt", "docx", "txt"].includes(fileExt) ? fileExt : "txt") as Document["fileType"]
 
-      setUploadingFiles((prev) => [...prev, { name: fileName, progress: 0 }])
+      // Optimistic UI
+      setUploadingFiles((prev) => [...prev, { name: fileName, progress: 10 }])
 
-      for (let i = 0; i <= 100; i += 10) {
-        await new Promise((resolve) => setTimeout(resolve, 100))
-        setUploadingFiles((prev) => prev.map((f) => (f.name === fileName ? { ...f, progress: i } : f)))
+      // Artificial progress for better UX
+      const progressInterval = setInterval(() => {
+        setUploadingFiles((prev) =>
+          prev.map((f) => (f.name === fileName ? { ...f, progress: Math.min(f.progress + 10, 90) } : f))
+        )
+      }, 500)
+
+      try {
+        const { api } = await import("@/lib/api")
+        const response = await api.uploadPdf(file, notebookId)
+
+        clearInterval(progressInterval)
+        setUploadingFiles((prev) => prev.map((f) => (f.name === fileName ? { ...f, progress: 100 } : f)))
+
+        const docId = `doc${Date.now()}`
+        const newDoc: Document = {
+          documentId: docId,
+          name: fileName,
+          fileType,
+          pages: response.chunks || 1,
+          status: "indexed",
+          content: response.text || "", // Store the REAL extracted text
+        }
+
+        addDocument(notebookId, newDoc)
+        toast.success(`${fileName} uploaded and indexed!`)
+      } catch (error) {
+        clearInterval(progressInterval)
+        console.error(error)
+        toast.error(`Failed to upload ${fileName}`)
+      } finally {
+        setTimeout(() => {
+          setUploadingFiles((prev) => prev.filter((f) => f.name !== fileName))
+        }, 1000)
       }
-
-      const docId = `doc${Date.now()}`
-
-      const newDoc: Document = {
-        documentId: docId,
-        name: fileName,
-        fileType,
-        pages: Math.floor(Math.random() * 30) + 5,
-        status: "processing",
-      }
-
-      addDocument(notebookId, newDoc)
-
-      setUploadingFiles((prev) => prev.filter((f) => f.name !== fileName))
-      toast.success(`${fileName} uploaded successfully!`)
-
-      setTimeout(() => {
-        updateDocument(notebookId, docId, { status: "indexed" })
-        toast.success(`${fileName} has been indexed and is ready!`)
-      }, 2000)
     },
-    [notebookId, addDocument, updateDocument],
+    [notebookId, addDocument],
   )
 
   const handleDrop = useCallback(
@@ -99,50 +113,84 @@ export function DocumentsPanel({ notebookId }: DocumentsPanelProps) {
 
       const files = Array.from(e.dataTransfer.files)
       for (const file of files) {
-        await simulateUpload(file)
+        await handleUpload(file)
       }
     },
-    [simulateUpload],
+    [handleUpload],
   )
 
   const handleFileSelect = useCallback(
     async (e: React.ChangeEvent<HTMLInputElement>) => {
       const files = Array.from(e.target.files || [])
       for (const file of files) {
-        await simulateUpload(file)
+        await handleUpload(file)
       }
       e.target.value = ""
     },
-    [simulateUpload],
+    [handleUpload],
   )
 
-  const handleAddUrl = () => {
+  const handleAddUrl = async () => {
     if (!urlForm.url.trim()) {
-      toast.error("Please enter a URL")
+      toast.error(addingType === 'wikipedia' ? "Please enter a topic" : "Please enter a URL")
       return
     }
 
     let url = urlForm.url.trim()
-    if (!url.startsWith("http://") && !url.startsWith("https://")) {
-      url = "https://" + url
+
+    // Wikipedia Processing
+    if (addingType === 'wikipedia') {
+      if (!url.toLowerCase().startsWith('wikipedia:')) {
+        url = `wikipedia:${url}`
+      }
+    } else {
+      // Standard URL Processing
+      if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        url = "https://" + url
+      }
     }
 
-    const docId = `doc${Date.now()}`
-    const name = urlForm.name.trim() || new URL(url).hostname
+    // UI Loading state - Explain why it takes time
+    const toastId = toast.loading("Analyzing content (scraping + AI summary might take ~10s)...")
 
-    const newDoc: Document = {
-      documentId: docId,
-      name,
-      fileType: "url",
-      pages: 1,
-      status: "indexed",
-      url,
+    try {
+      const { api } = await import("@/lib/api")
+      const name = urlForm.name.trim() || new URL(url).hostname
+
+      const response = await api.uploadUrl(url, name, notebookId)
+
+      const docId = `doc${Date.now()}`
+      const newDoc: Document = {
+        documentId: docId,
+        name: response.filename || name,
+        fileType: "url",
+        pages: 1,
+        status: "indexed",
+        url: url,
+        content: response.text || "" // Store scraped text
+      }
+
+      addDocument(notebookId, newDoc)
+
+      // Push summary to chat
+      if (response.summary) {
+        addChatMessage(notebookId, {
+          id: `msg${Date.now()}`,
+          role: "assistant",
+          content: `**Website Analysis: ${name}**\n\n${response.summary}\n\n*Source: [${url}](${url})*`,
+          timestamp: new Date()
+        })
+      }
+
+      toast.dismiss(toastId)
+      toast.success(`Link "${name}" added and summarized!`)
+      setUrlForm({ name: "", url: "" })
+      setIsAddingUrl(false)
+    } catch (error) {
+      console.error(error)
+      toast.dismiss(toastId)
+      toast.error("Failed to process URL. Is the backend running?")
     }
-
-    addDocument(notebookId, newDoc)
-    toast.success(`Link "${name}" added successfully!`)
-    setUrlForm({ name: "", url: "" })
-    setIsAddingUrl(false)
   }
 
   const handleDeleteDocument = (docId: string, docName: string) => {
@@ -186,23 +234,62 @@ export function DocumentsPanel({ notebookId }: DocumentsPanelProps) {
           />
         </label>
 
+        <div className="grid grid-cols-2 gap-2">
+          <Button
+            variant="outline"
+            className="gap-2 bg-transparent p-2 h-auto flex-col sm:flex-row"
+            onClick={() => {
+              setAddingType('web')
+              setIsAddingUrl(true)
+            }}
+          >
+            <Globe className="h-4 w-4" />
+            <span className="text-xs sm:text-sm">Website</span>
+          </Button>
+          <Button
+            variant="outline"
+            className="gap-2 bg-transparent p-2 h-auto flex-col sm:flex-row"
+            onClick={() => {
+              setAddingType('youtube')
+              setIsAddingUrl(true)
+            }}
+          >
+            <Youtube className="h-4 w-4 text-red-500" />
+            <span className="text-xs sm:text-sm">YouTube</span>
+          </Button>
+          <Button
+            variant="outline"
+            className="col-span-2 gap-2 bg-transparent p-2 h-auto flex-col sm:flex-row"
+            onClick={() => {
+              setAddingType('wikipedia')
+              setIsAddingUrl(true)
+            }}
+          >
+            <Library className="h-4 w-4 text-teal-600" />
+            <span className="text-xs sm:text-sm">Wikipedia</span>
+          </Button>
+        </div>
+
         <Dialog open={isAddingUrl} onOpenChange={setIsAddingUrl}>
-          <DialogTrigger asChild>
-            <Button variant="outline" className="w-full gap-2 bg-transparent">
-              <Link className="h-4 w-4" />
-              Add Link / Website
-            </Button>
-          </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add Website Link</DialogTitle>
+              <DialogTitle>
+                {addingType === 'youtube' ? 'Add YouTube Video' :
+                  addingType === 'wikipedia' ? 'Search Wikipedia' : 'Add Website Link'}
+              </DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="url">Website URL</Label>
+                <Label htmlFor="url">
+                  {addingType === 'youtube' ? 'YouTube Video URL' :
+                    addingType === 'wikipedia' ? 'Topic or Keyword' : 'Website URL'}
+                </Label>
                 <Input
                   id="url"
-                  placeholder="https://example.com/article"
+                  placeholder={
+                    addingType === 'youtube' ? "https://youtube.com/watch?v=..." :
+                      addingType === 'wikipedia' ? "Machine Learning" : "https://example.com/article"
+                  }
                   value={urlForm.url}
                   onChange={(e) => setUrlForm((prev) => ({ ...prev, url: e.target.value }))}
                 />
